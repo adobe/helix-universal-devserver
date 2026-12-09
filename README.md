@@ -33,8 +33,10 @@ run().then(process.stdout).catch(process.stderr);
 
 ### Optional TCP host binding
 
-Use the chainable `withHost(host)` method to select an explicit TCP hostname or
-IP address. For example, bind only to IPv4 loopback on an ephemeral port:
+The server binds only to IPv4 loopback (`127.0.0.1`) by default, not to all
+network interfaces. Use the chainable `withHost(host)` method to override the
+TCP hostname or IP address. For example, explicitly bind to IPv4 loopback on an
+ephemeral port:
 
 ```js
 const devServer = await new DevelopmentServer(main)
@@ -44,8 +46,7 @@ const devServer = await new DevelopmentServer(main)
 await devServer.start();
 ```
 
-The assigned port is available as `devServer.port`. Omitting `withHost` preserves
-the existing port/callback listen behavior and defaults. An explicit host must
+The assigned port is available as `devServer.port`. An explicit host must
 be a non-empty, non-whitespace string; invalid values throw a `TypeError` before
 listening rather than falling back to an unspecified bind address. Normal
 startup errors and `stop()` behavior are unchanged.

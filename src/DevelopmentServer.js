@@ -70,7 +70,7 @@ export class DevelopmentServer {
     this._main = main;
     this._cwd = process.cwd();
     this._port = process.env.WEBSERVER_PORT || 3000;
-    this._host = undefined;
+    this._host = '127.0.0.1';
     this._headers = {};
     this._adapter = null;
   }
@@ -81,7 +81,7 @@ export class DevelopmentServer {
   }
 
   /**
-   * Selects an explicit TCP host without changing the default when omitted.
+   * Selects an explicit TCP host instead of the default IPv4 loopback address.
    * @param {string} value - Non-empty hostname or IP address.
    * @returns {DevelopmentServer}
    */
@@ -244,8 +244,7 @@ export class DevelopmentServer {
     this.app = express();
 
     await new Promise((resolve, reject) => {
-      const listenArgs = this._host === undefined ? [this._port] : [this._port, this._host];
-      this.server = this.app.listen(...listenArgs, (err) => {
+      this.server = this.app.listen(this._port, this._host, (err) => {
         if (err) {
           // eslint-disable-next-line no-console
           console.error(err);

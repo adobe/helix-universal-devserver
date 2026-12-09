@@ -64,7 +64,7 @@ describe('Server Test', () => {
       assert.strictEqual(socket.listening, false);
     });
 
-    it('preserves the legacy port/callback listen signature without opening a socket', async () => {
+    it('passes the default loopback host to listen without opening a socket', async () => {
       const close = mock.fn((callback) => callback());
       const socket = {
         address: () => ({ port: 12345 }),
@@ -81,9 +81,10 @@ describe('Server Test', () => {
         await server.start();
         assert.strictEqual(listen.mock.callCount(), 1);
         const { arguments: args } = listen.mock.calls[0];
-        assert.strictEqual(args.length, 2);
+        assert.strictEqual(args.length, 3);
         assert.strictEqual(args[0], 0);
-        assert.strictEqual(typeof args[1], 'function');
+        assert.strictEqual(args[1], '127.0.0.1');
+        assert.strictEqual(typeof args[2], 'function');
         assert.strictEqual(server.port, 12345);
 
         await server.stop();
@@ -136,6 +137,11 @@ describe('Server Test', () => {
       .init();
     server.params.TEST_DIRECT_PARAM = 'foo-direct-param';
     await server.start();
+    assert.deepStrictEqual(server.server.address(), {
+      address: '127.0.0.1',
+      family: 'IPv4',
+      port: server.port,
+    });
 
     const res = await fetch(`http://localhost:${server.port}/`);
     assert.deepStrictEqual(await res.json(), {
@@ -164,7 +170,7 @@ describe('Server Test', () => {
 
     // try to start 2nd server on the same port
     const server2 = await new DevelopmentServer(main).withPort(server.port).init();
-    await assert.rejects(server2.start(), Error(`listen EADDRINUSE: address already in use :::${server.port}`));
+    await assert.rejects(server2.start(), { code: 'EADDRINUSE' });
   });
 
   it('it rejects errors during stop', async () => {
