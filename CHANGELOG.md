@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/adobe/helix-universal-devserver/compare/v1.2.0...v1.2.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* bind to 127.0.0.1 by default, not every address ([#378](https://github.com/adobe/helix-universal-devserver/issues/378)) ([922c556](https://github.com/adobe/helix-universal-devserver/commit/922c556ec74534eeece499839a821def628eca8a))
+
 # [1.2.0](https://github.com/adobe/helix-universal-devserver/compare/v1.1.152...v1.2.0) (2026-11-15)
 
 
